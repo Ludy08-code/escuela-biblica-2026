@@ -226,10 +226,9 @@ const syllabusData = [
         themeColor: "theme-green",
         bgUrl: "https://images.unsplash.com/photo-1444703686981-a3abbc4d4fe3?auto=format&fit=crop&w=500&q=80",
         lessons: [
-            { story: "El Fruto del Espíritu Santo", verse: "Gálatas 5:22", thought: "Evidencia del carácter de Cristo en el creyente." },
-            { story: "Virtudes del Fruto del Espíritu", verse: "Gálatas 5:23", thought: "Sujeción de la carne para caminar en el Espíritu." },
-            { story: "La armadura de Dios", verse: "Efesios 6:11", thought: "Nuestra preparación para la batalla espiritual." },
-            { story: "La espada del Espíritu", verse: "Efesios 6:17", thought: "La Palabra de Dios como defensa y ataque." },
+            { story: "La resurrección de Dorcas", verse: "Hechos 9:39", thought: "El impacto de una vida dedicada a las buenas obras." },
+            { story: "El Fruto del Espíritu Santo y sus virtudes", verse: "Gálatas 5:22-23", thought: "Evidencia del carácter de Cristo y sujeción para caminar en el Espíritu." },
+            { story: "La armadura de Dios y la espada del Espíritu", verse: "Efesios 6:11-17", thought: "Nuestra preparación con la Palabra de Dios para la batalla espiritual." },
             { story: "La visión de Juan en la isla de Patmos", verse: "Apocalipsis 1:19", thought: "La soberanía de Dios sobre el futuro del mundo." },
             { story: "Jesús llama a la puerta", verse: "Apocalipsis 3:20", thought: "El deseo de Cristo de tener comunión íntima con nosotros." },
             { story: "La Nueva Jerusalén", verse: "Apocalipsis 21:21", thought: "La gloriosa esperanza de nuestra morada eterna." },
@@ -303,17 +302,38 @@ function openModal(monthIndex) {
 
     tableBody.innerHTML = '';
 
+    let lessonIndex = 0;
+
     dates.forEach((dateObj, i) => {
-        // Lección formal. Si por calendario hubiese 11 días, pone una clase de repaso.
-        const lesson = data.lessons[i] || { 
-            story: "Clase de Repaso / Manualidad", 
-            verse: "Salmos 119:105", 
-            thought: "Reforzando las enseñanzas bíblicas impartidas en el mes." 
-        };
-        
-        // Ciclo de maestras
-        const teachers = teacherPairs[currentTeacherIndex % teacherPairs.length]; 
-        currentTeacherIndex++;
+        let teachers = "";
+        let lesson = null;
+
+        // Excepciones específicas para Diciembre (monthIndex === 11)
+        if (monthIndex === 11 && i === 0) {
+            // Primer día de clase de diciembre (01/12/2026)
+            teachers = "Hna. Ludy";
+            lesson = data.lessons[lessonIndex];
+            lessonIndex++;
+        } else if (monthIndex === 11 && dateObj.fullDate === "20/12/2026") {
+            // Domingo 20 de diciembre suspendido por boda (no avanza turno de maestras ni de temas)
+            teachers = "Clase suspendida por motivo de boda";
+            lesson = {
+                story: "Clase Suspendida (Motivo de boda)",
+                verse: "—",
+                thought: "No se impartirá clase este domingo."
+            };
+        } else {
+            // Continuación normal de maestras y temas
+            teachers = teacherPairs[currentTeacherIndex % teacherPairs.length];
+            currentTeacherIndex++;
+
+            lesson = data.lessons[lessonIndex] || { 
+                story: "Clase de Repaso / Manualidad", 
+                verse: "Salmos 119:105", 
+                thought: "Reforzando las enseñanzas bíblicas impartidas en el mes." 
+            };
+            lessonIndex++;
+        }
 
         const row = document.createElement('tr');
         row.innerHTML = `
