@@ -226,7 +226,6 @@ const syllabusData = [
         themeColor: "theme-green",
         bgUrl: "https://images.unsplash.com/photo-1444703686981-a3abbc4d4fe3?auto=format&fit=crop&w=500&q=80",
         lessons: [
-            { story: "La resurrección de Dorcas", verse: "Hechos 9:39", thought: "El impacto de una vida dedicada a las buenas obras." },
             { story: "El Fruto del Espíritu Santo y sus virtudes", verse: "Gálatas 5:22-23", thought: "Evidencia del carácter de Cristo y sujeción para caminar en el Espíritu." },
             { story: "La armadura de Dios y la espada del Espíritu", verse: "Efesios 6:11-17", thought: "Nuestra preparación con la Palabra de Dios para la batalla espiritual." },
             { story: "La visión de Juan en la isla de Patmos", verse: "Apocalipsis 1:19", thought: "La soberanía de Dios sobre el futuro del mundo." },
@@ -251,7 +250,8 @@ function getClassDates(monthIndex) {
 
     while (date.getMonth() === monthIndex) {
         const day = date.getDay();
-        if (day === 0 || day === 2) {
+        // En diciembre (monthIndex === 11), omitir el martes 1 de diciembre para iniciar el domingo 6
+        if ((day === 0 || day === 2) && !(monthIndex === 11 && date.getDate() === 1)) {
             dates.push({
                 dayName: dayNames[day],
                 fullDate: date.toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit', year: 'numeric' })
@@ -308,14 +308,8 @@ function openModal(monthIndex) {
         let teachers = "";
         let lesson = null;
 
-        // Excepciones específicas para Diciembre (monthIndex === 11)
-        if (monthIndex === 11 && i === 0) {
-            // Primer día de clase de diciembre (01/12/2026)
-            teachers = "Hna. Ludy";
-            lesson = data.lessons[lessonIndex];
-            lessonIndex++;
-        } else if (monthIndex === 11 && dateObj.fullDate === "20/12/2026") {
-            // Domingo 20 de diciembre suspendido por boda (no avanza turno de maestras ni de temas)
+        // Excepción para el domingo 20 de diciembre (suspendido por motivo de boda)
+        if (monthIndex === 11 && dateObj.fullDate === "20/12/2026") {
             teachers = "Clase suspendida por motivo de boda";
             lesson = {
                 story: "Clase Suspendida (Motivo de boda)",
@@ -323,7 +317,7 @@ function openModal(monthIndex) {
                 thought: "No se impartirá clase este domingo."
             };
         } else {
-            // Continuación normal de maestras y temas
+            // Continuación normal de maestras y temas desde el domingo 6 de diciembre
             teachers = teacherPairs[currentTeacherIndex % teacherPairs.length];
             currentTeacherIndex++;
 
