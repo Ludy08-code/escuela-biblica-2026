@@ -308,13 +308,18 @@ function openModal(monthIndex) {
     dates.forEach((dateObj, i) => {
         const row = document.createElement('tr');
 
-        // Excepción para el domingo 20 de diciembre (una sola línea unificada)
+        // Excepción para el domingo 20 de diciembre con estilo acorde al diseño
         if (monthIndex === 11 && dateObj.fullDate === "20/12/2026") {
+            row.style.backgroundColor = "#fdf2e9";
             row.innerHTML = `
-                <td>${i + 1}</td>
+                <td style="font-weight:bold; color:#e67e22;">${i + 1}</td>
                 <td style="font-weight:bold; color:#2980b9; text-align: center;">${dateObj.dayName}</td>
                 <td style="font-weight:bold; color:#7f8c8d; text-align: center;">${dateObj.fullDate}</td>
-                <td colspan="4" style="font-weight:bold; color:#c0392b; text-align: center;">Clase suspendida por motivo de boda</td>
+                <td colspan="4" style="text-align: center; padding: 12px;">
+                    <span style="display: inline-block; background-color: #fdebd0; color: #d35400; border: 1px solid #f5cba7; padding: 6px 18px; border-radius: 20px; font-weight: bold; letter-spacing: 0.3px;">
+                        💍 Clase suspendida por motivo de boda
+                    </span>
+                </td>
             `;
         } else {
             // Continuación normal de maestras y temas desde el martes 8 de diciembre
