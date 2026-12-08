@@ -306,40 +306,39 @@ function openModal(monthIndex) {
     let lessonIndex = 0;
 
     dates.forEach((dateObj, i) => {
-        let teachers = "";
-        let lesson = null;
+        const row = document.createElement('tr');
 
-        // Excepción para el domingo 20 de diciembre (suspendido por motivo de boda)
+        // Excepción para el domingo 20 de diciembre (una sola línea unificada)
         if (monthIndex === 11 && dateObj.fullDate === "20/12/2026") {
-            teachers = "Clase suspendida por motivo de boda";
-            lesson = {
-                story: "Clase Suspendida (Motivo de boda)",
-                verse: "—",
-                thought: "No se impartirá clase este domingo."
-            };
+            row.innerHTML = `
+                <td>${i + 1}</td>
+                <td style="font-weight:bold; color:#2980b9; text-align: center;">${dateObj.dayName}</td>
+                <td style="font-weight:bold; color:#7f8c8d; text-align: center;">${dateObj.fullDate}</td>
+                <td colspan="4" style="font-weight:bold; color:#c0392b; text-align: center;">Clase suspendida por motivo de boda</td>
+            `;
         } else {
             // Continuación normal de maestras y temas desde el martes 8 de diciembre
-            teachers = teacherPairs[currentTeacherIndex % teacherPairs.length];
+            const teachers = teacherPairs[currentTeacherIndex % teacherPairs.length];
             currentTeacherIndex++;
 
-            lesson = data.lessons[lessonIndex] || { 
+            const lesson = data.lessons[lessonIndex] || { 
                 story: "Clase de Repaso / Manualidad", 
                 verse: "Salmos 119:105", 
                 thought: "Reforzando las enseñanzas bíblicas impartidas en el mes." 
             };
             lessonIndex++;
+
+            row.innerHTML = `
+                <td>${i + 1}</td>
+                <td style="font-weight:bold; color:#2980b9; text-align: center;">${dateObj.dayName}</td>
+                <td style="font-weight:bold; color:#7f8c8d; text-align: center;">${dateObj.fullDate}</td>
+                <td>${lesson.story}</td>
+                <td style="font-style:italic;">${lesson.verse}</td>
+                <td>${lesson.thought}</td>
+                <td>${teachers}</td>
+            `;
         }
 
-        const row = document.createElement('tr');
-        row.innerHTML = `
-            <td>${i + 1}</td>
-            <td style="font-weight:bold; color:#2980b9; text-align: center;">${dateObj.dayName}</td>
-            <td style="font-weight:bold; color:#7f8c8d; text-align: center;">${dateObj.fullDate}</td>
-            <td>${lesson.story}</td>
-            <td style="font-style:italic;">${lesson.verse}</td>
-            <td>${lesson.thought}</td>
-            <td>${teachers}</td>
-        `;
         tableBody.appendChild(row);
     });
 
