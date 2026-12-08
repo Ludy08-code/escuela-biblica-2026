@@ -228,7 +228,6 @@ const syllabusData = [
         lessons: [
             { story: "El Fruto del Espíritu Santo y sus virtudes", verse: "Gálatas 5:22-23", thought: "Evidencia del carácter de Cristo y sujeción para caminar en el Espíritu." },
             { story: "La armadura de Dios y la espada del Espíritu", verse: "Efesios 6:11-17", thought: "Nuestra preparación con la Palabra de Dios para la batalla espiritual." },
-            { story: "La visión de Juan en la isla de Patmos", verse: "Apocalipsis 1:19", thought: "La soberanía de Dios sobre el futuro del mundo." },
             { story: "Jesús llama a la puerta", verse: "Apocalipsis 3:20", thought: "El deseo de Cristo de tener comunión íntima con nosotros." },
             { story: "La Nueva Jerusalén", verse: "Apocalipsis 21:21", thought: "La gloriosa esperanza de nuestra morada eterna." },
             { story: "Cielos nuevos y tierra nueva", verse: "Apocalipsis 21:4", thought: "La restauración total y el fin de todo sufrimiento." },
@@ -250,8 +249,8 @@ function getClassDates(monthIndex) {
 
     while (date.getMonth() === monthIndex) {
         const day = date.getDay();
-        // En diciembre (monthIndex === 11), omitir el martes 1 de diciembre para iniciar el domingo 6
-        if ((day === 0 || day === 2) && !(monthIndex === 11 && date.getDate() === 1)) {
+        // En diciembre (monthIndex === 11), iniciar a partir del martes 8 de diciembre
+        if ((day === 0 || day === 2) && !(monthIndex === 11 && date.getDate() < 8)) {
             dates.push({
                 dayName: dayNames[day],
                 fullDate: date.toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit', year: 'numeric' })
@@ -289,10 +288,12 @@ function openModal(monthIndex) {
     const data = syllabusData[monthIndex];
     const dates = getClassDates(monthIndex);
     
-    // Calcular índice de maestras para que rote continuo todo el año
+    // Calcular índice de maestras: en diciembre inicia desde el principio de la lista (índice 0)
     let currentTeacherIndex = 0;
-    for(let i = 0; i < monthIndex; i++) {
-        currentTeacherIndex += getClassDates(i).length;
+    if (monthIndex !== 11) {
+        for(let i = 0; i < monthIndex; i++) {
+            currentTeacherIndex += getClassDates(i).length;
+        }
     }
 
     modalHeader.innerHTML = `
@@ -317,7 +318,7 @@ function openModal(monthIndex) {
                 thought: "No se impartirá clase este domingo."
             };
         } else {
-            // Continuación normal de maestras y temas desde el domingo 6 de diciembre
+            // Continuación normal de maestras y temas desde el martes 8 de diciembre
             teachers = teacherPairs[currentTeacherIndex % teacherPairs.length];
             currentTeacherIndex++;
 
